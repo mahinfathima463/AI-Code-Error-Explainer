@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="index-header" style="text-align: center; margin-top: 40px;">
+  <h2 style="font-size: 2.2rem; color: #f1f5f9;"> AI-Based Code Error Explainer </h2>
+  <p style="max-width: 700px; margin: 10px auto; color: #cbd5e1; font-size: 1.1rem;">
+    Discover how Gemini-powered AI transforms programming education by detecting, explaining, and resolving code errors across Python, C, and Java—instantly and intelligently.
+  </p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin: 40px 0; padding: 0 1rem;">
+  <!-- Card 1 -->
+  <div class="card" style="flex: 1 1 300px; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 1.5rem; backdrop-filter: blur(10px); box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+    <h3 style="color: #fbbf24;">💻 Multi-Language Input</h3>
+    <p style="color: #e2e8f0;">Submit code snippets in Python, C, or Java. The system identifies the language and prepares it for analysis.</p>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card" style="flex: 1 1 300px; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 1.5rem; backdrop-filter: blur(10px); box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+    <h3 style="color: #22d3ee;">🤖 Gemini-Powered Explanations</h3>
+    <p style="color: #e2e8f0;">Gemini AI analyzes errors and delivers clear, human-readable explanations with best-practice solutions.</p>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="card" style="flex: 1 1 300px; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 1.5rem; backdrop-filter: blur(10px); box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+    <h3 style="color: #4ade80;">⚡ Real-Time Feedback</h3>
+    <p style="color: #e2e8f0;">Get instant insights into your code errors, complete with syntax highlighting and animated guidance in the terminal.</p>
+  </div>
+</div>
+
+
+{% endblock %}

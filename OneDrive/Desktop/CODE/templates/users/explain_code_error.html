@@ -1,0 +1,178 @@
+{% extends 'users/Userbase.html' %}
+
+{% block content %}
+<style>
+    .explainer-form-container {
+        background: rgba(30, 41, 59, 0.6);
+        padding: 2.5rem;
+        border-radius: 20px;
+        max-width: 800px;
+        margin: 3rem auto;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(20px);
+        color: #e2e8f0;
+        animation: fadeIn 0.7s ease-in-out;
+    }
+
+    .explainer-form-container h2 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #38bdf8;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .explainer-form-container form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+
+    .explainer-form-container label {
+        font-weight: 600;
+        color: #f1f5f9;
+    }
+
+    .explainer-form-container select,
+    .explainer-form-container textarea {
+        padding: 0.7rem;
+        border-radius: 10px;
+        border: none;
+        font-size: 1rem;
+        background: #f8fafc;
+        color: #1e293b;
+        resize: vertical;
+    }
+
+    .explainer-form-container textarea {
+        min-height: 200px;
+    }
+
+    .explainer-form-container button {
+        margin-top: 1rem;
+        padding: 0.9rem;
+        background: linear-gradient(to right, #60a5fa, #2563eb);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .explainer-form-container button:hover {
+        background: linear-gradient(to right, #2563eb, #1e40af);
+        transform: scale(1.03);
+    }
+
+    .results {
+        margin-top: 2.5rem;
+        padding: 1.5rem;
+        background-color: #1e293b;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        color: #f8fafc;
+    }
+
+    .results h3 {
+        color: #38bdf8;
+        margin-bottom: 1rem;
+    }
+
+    .results pre {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 1rem;
+        border-left: 4px solid #0ea5e9;
+        border-radius: 8px;
+        font-size: 1rem;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+
+    details {
+        margin-top: 1rem;
+        background-color: #0f172a;
+        padding: 1rem;
+        border-radius: 10px;
+        color: #e2e8f0;
+    }
+
+    details summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #38bdf8;
+    }
+
+    details pre {
+        margin-top: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 1rem;
+        border-left: 4px solid #0ea5e9;
+        border-radius: 8px;
+        font-size: 1rem;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media screen and (max-width: 600px) {
+        .explainer-form-container {
+            margin: 1rem;
+            padding: 2rem;
+        }
+
+        .explainer-form-container textarea {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="explainer-form-container">
+    <h2>🔎 AI Code Error Explainer</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div>
+            <label for="language">📚 Programming Language:</label>
+            <select name="language" id="language" required>
+                <option value="Python">Python</option>
+                <option value="C">C</option>
+                <option value="Java">Java</option>
+                <option value="Go">Go</option>
+            </select>
+        </div>
+        <div>
+            <label for="code_snippet">📝 Paste Your Code:</label>
+            <textarea name="code_snippet" id="code_snippet" rows="12" required></textarea>
+        </div>
+        <button type="submit">🔍 Explain Error</button>
+    </form>
+
+    {% if explanation %}
+    <div class="results">
+        <h3>📝 Explanation</h3>
+        <pre>{{ explanation }}</pre>
+
+        <h3>✅ Corrected Code</h3>
+        <pre>{{ corrected_code }}</pre>
+    </div>
+    {% endif %}
+
+    {% if raw_response %}
+    <details>
+        <summary>Raw AI Response</summary>
+        <pre>{{ raw_response }}</pre>
+    </details>
+    {% endif %}
+</div>
+{% endblock %}
