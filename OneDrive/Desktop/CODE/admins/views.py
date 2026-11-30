@@ -15,7 +15,7 @@ def adminLoginCheck(request):
             pswd = request.POST.get('password')
 
             if usrid == 'admin' and pswd == 'admin':
-                request.session['loggeduser'] = usrid
+                # request.session['loggeduser'] = usrid
                 return render(request, 'admins/Adminhome.html')
             else:
                 messages.error(request, 'Invalid login ID or password')
