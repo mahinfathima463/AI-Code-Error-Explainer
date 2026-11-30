@@ -9,19 +9,23 @@ from django.shortcuts import render
 from django.contrib import messages
 
 def adminLoginCheck(request):
-    if request.method == 'POST':
-        usrid = request.POST.get('loginid')
-        pswd = request.POST.get('password')
+    try:
+        if request.method == 'POST':
+            usrid = request.POST.get('loginid')
+            pswd = request.POST.get('password')
 
-        if usrid == 'admin' and pswd == 'admin':
-            request.session['loggeduser'] = usrid
-            return render(request, 'admins/AdminHome.html')
+            if usrid == 'admin' and pswd == 'admin':
+                request.session['loggeduser'] = usrid
+                return render(request, 'admins/AdminHome.html')
+            else:
+                messages.error(request, 'Invalid login ID or password')
+                return render(request, 'AdminLogin.html')
 
-        else:
-            messages.error(request, 'Invalid login ID or password')
-            return render(request, 'AdminLogin.html')
+        return render(request, 'AdminLogin.html')
 
-    return render(request, 'AdminLogin.html')
+    except Exception:
+        traceback.print_exc()
+        raise
 def adminHome(request):
     return render(request, 'admins/AdminHome.html')
 
