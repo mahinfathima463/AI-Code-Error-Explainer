@@ -16,7 +16,7 @@ def adminLoginCheck(request):
 
             if usrid == 'admin' and pswd == 'admin':
                 request.session['loggeduser'] = usrid
-                return render(request, 'admins/AdminHome.html')
+                return render(request, 'admins/Adminhome.html')
             else:
                 messages.error(request, 'Invalid login ID or password')
                 return render(request, 'AdminLogin.html')
@@ -27,7 +27,7 @@ def adminLoginCheck(request):
         traceback.print_exc()
         raise
 def adminHome(request):
-    return render(request, 'admins/AdminHome.html')
+    return render(request, 'admins/Adminhome.html')
 
 def RegisterUsersView(request):
     data = UserRegistrationModel.objects.all()
