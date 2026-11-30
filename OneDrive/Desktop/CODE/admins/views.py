@@ -11,19 +11,17 @@ from django.contrib import messages
 def adminLoginCheck(request):
     if request.method == 'POST':
         usrid = request.POST.get('loginid')
-        pswd = request.POST.get('password')  # should match input name in HTML
-        print("User ID is = ", usrid)
-        print('Password = ', pswd)
+        pswd = request.POST.get('password')
 
         if usrid == 'admin' and pswd == 'admin':
-            return render(request, 'admins/AdminHome.html')  # Ensure this template exists
+            request.session['loggeduser'] = usrid
+            return render(request, 'admins/AdminHome.html')
 
         else:
             messages.error(request, 'Invalid login ID or password')
-            return render(request, 'AdminLogin.html')  # This should match the actual template path
+            return render(request, 'AdminLogin.html')
 
-    return render(request, 'AdminLogin.html')  # fallback if not POST
-
+    return render(request, 'AdminLogin.html')
 def adminHome(request):
     return render(request, 'admins/AdminHome.html')
 
