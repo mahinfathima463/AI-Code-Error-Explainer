@@ -30,9 +30,12 @@ def adminHome(request):
     return render(request, 'admins/Adminhome.html')
 
 def RegisterUsersView(request):
-    data = UserRegistrationModel.objects.all()
-    return render(request,'admins/viewregisters.html',{'data':data})
-
+    try:
+        data = UserRegistrationModel.objects.all()
+        return render(request, 'admins/viewregisters.html', {'data': data})
+    except Exception:
+        traceback.print_exc()
+        raise
 
 def activateUser(request):
     if request.method == 'GET':
